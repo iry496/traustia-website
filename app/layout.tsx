@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
+import { siteCopy } from "../src/config/siteData";
 import "../src/styles.css";
 
+const { title, description } = siteCopy.en.metadata;
+
 export const metadata: Metadata = {
-  title: "Traustia | Sponsor-Side Biomedical Evidence Validation",
-  description:
-    "Traustia helps biotech sponsors prepare CRO work, review vendor outputs, independently validate biomarkers and models, and build decision-ready evidence dossiers.",
+  title,
+  description,
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
     apple: "/favicon.svg",
   },
-  openGraph: {
-    title: "Sponsor-Side Biomedical Evidence Validation | Traustia",
-    description:
-      "Four focused services for CRO readiness, output integrity, independent validation, and financing or partnering evidence.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sponsor-Side Biomedical Evidence Validation | Traustia",
-    description:
-      "Four focused services for CRO readiness, output integrity, independent validation, and financing or partnering evidence.",
-  },
+  openGraph: { title, description, type: "website" },
+  twitter: { title, description, card: "summary_large_image" },
 };
 
 export default function RootLayout({

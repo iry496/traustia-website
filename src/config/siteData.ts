@@ -1,5 +1,6 @@
 export type Locale = "en" | "zh-TW";
 
+export type InquiryId = ServiceId | "ai-assessment" | "optimization";
 export type ServiceId = "readiness" | "integrity" | "validation" | "dossier";
 
 export type NavigationItem = {
@@ -25,20 +26,20 @@ export type EngagementModel = {
   responsibilities: string[];
 };
 
-export type WhyQuestion = {
-  number: string;
+type Topic = {
   title: string;
   body: string;
 };
 
-export type Audience = {
+type SectionIntro = {
+  kicker: string;
   title: string;
-  body: string;
+  lead: string;
 };
 
-export type Outcome = {
-  title: string;
-  body: string;
+type Inquiry = {
+  inquiry: string;
+  cta: string;
 };
 
 export type EvidenceSource = {
@@ -74,46 +75,39 @@ export type SiteCopy = {
   };
   navigation: NavigationItem[];
   headerCta: string;
+  metadata: { title: string; description: string };
   hero: {
-    tagline: string;
     eyebrow: string;
     headline: [string, string];
     opening: string;
     primaryCta: string;
     secondaryCta: string;
-    audience: string;
-    routeAria: string;
-    route: [string, string, string, string];
-    conceptAria: string;
-    concept: [string, string, string];
-    boundary: string;
+    areasLabel: string;
+    areas: [string, string, string];
   };
-  servicesSection: {
-    kicker: string;
-    title: string;
-    lead: string;
+  purpose: {
+    missionLabel: string;
+    mission: string;
+    visionLabel: string;
+    vision: string;
+  };
+  servicesSection: SectionIntro & {
     receive: string;
     request: string;
     note: string;
   };
   services: Service[];
-  who: {
-    kicker: string;
-    title: string;
-    lead: string;
+  assurance: SectionIntro & Inquiry & {
+    reviews: Topic[];
+    pilot: string;
+    deliverable: string;
+    example: string;
+    question: string;
+    scenarioPrompt: string;
+    cases: { label: string; action: string; reason: string }[];
   };
-  audiences: Audience[];
-  why: {
-    kicker: string;
-    title: string;
-    paragraphs: [string, string];
-    photoAlt: string;
-    cta: string;
-  };
-  whyQuestions: WhyQuestion[];
-  quote: {
-    ariaLabel: string;
-    lines: [string, string];
+  optimization: SectionIntro & Inquiry & {
+    topics: Topic[];
   };
   signals: {
     kicker: string;
@@ -134,12 +128,6 @@ export type SiteCopy = {
     sources: EvidenceSource[];
     editorialNote: string;
   };
-  outcomesSection: {
-    kicker: string;
-    title: string;
-    lead: string;
-  };
-  outcomes: Outcome[];
   independence: {
     kicker: string;
     title: string;
@@ -148,11 +136,6 @@ export type SiteCopy = {
     firewallNote: string;
   };
   engagementModels: EngagementModel[];
-  ctaBand: {
-    ariaLabel: string;
-    title: string;
-    cta: string;
-  };
   contact: {
     kicker: string;
     title: string;
@@ -209,128 +192,113 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       skipToMain: "Skip to main content",
     },
     navigation: [
-      { label: "Services", href: "#services" },
-      { label: "Who we serve", href: "#who" },
-      { label: "Why Traustia", href: "#why" },
-      { label: "Evidence Signals", href: "#signals" },
+      { label: "Biomedical Validation", href: "#services" },
+      { label: "Enterprise AI", href: "#enterprise-ai" },
+      { label: "Decision Optimization", href: "#optimization" },
+      { label: "Insights", href: "#signals" },
       { label: "Independence", href: "#independence" },
-      { label: "Contact", href: "#contact" },
     ],
-    headerCta: "Book a Scoping Call",
+    headerCta: "Contact",
+    metadata: {
+      title: "Traustia | AI Security, Evidence Validation & Decision Optimization",
+      description: "Traustia validates biomedical evidence, assesses enterprise AI agent security and authorization, and researches decision optimization under uncertainty.",
+    },
     hero: {
-      tagline: "Evidence you can defend.",
-      eyebrow: "SPONSOR-SIDE BIOMEDICAL EVIDENCE VALIDATION",
-      headline: ["Your CRO delivered the report.", "We verify the evidence behind it."],
-      opening: "Traustia is an independent review team for biotech sponsors. Before you advance an asset, raise a round, or sign a licensing deal, we check that the outsourced science behind the decision actually holds — study design, data integrity, biomarkers, and models.",
-      primaryCta: "Book a scoping call",
-      secondaryCta: "See the four services",
-      audience: "FOR BIOTECH FOUNDERS & CSOs · FINANCING & BD TEAMS · INVESTORS · ACADEMIC SPIN-OFFS",
-      routeAria: "The four Traustia services: Prepare, Review, Validate, Defend",
-      route: ["Prepare", "Review", "Validate", "Defend"],
-      conceptAria: "Research evidence passes through independent validation and becomes decision-grade evidence for more defensible business decisions.",
-      concept: ["Research evidence", "Independent validation", "Decision-grade evidence"],
-      boundary: "Validation services—not clinical operations. Independent only when Traustia did not create the original model.",
+      eyebrow: "AI Security, Evidence Validation & Decision Optimization",
+      headline: ["Evidence ", "you can defend."],
+      opening: "Traustia validates biomedical evidence and tests whether AI agents act within their authority. We also study how teams can focus limited review time on the decisions that matter most.",
+      primaryCta: "Discuss a project",
+      secondaryCta: "Our mission",
+      areasLabel: "Our areas of work",
+      areas: ["Review a study or model", "Test an AI agent’s permissions", "Explore research collaborations"],
+    },
+    purpose: {
+      missionLabel: "Our mission",
+      mission: "We help organizations make decisions they can defend by validating critical evidence, securing autonomous AI actions, and optimizing decisions under uncertainty.",
+      visionLabel: "Our vision",
+      vision: "We envision a future where every consequential AI decision rests on trustworthy evidence, appropriate authorization, and accountable human oversight.",
     },
     servicesSection: {
-      kicker: "FOUR SERVICES",
-      title: "What we do",
-      lead: "One review for each moment your evidence is at risk. Every engagement ends with a written record you can put in front of a board, an investor, or a partner.",
-      receive: "YOU RECEIVE",
+      kicker: "01  /  Life sciences",
+      title: "Biomedical Evidence Validation",
+      lead: "We help biotech sponsors, research teams, and investors judge what a study can support before they commission work, advance a program, or sign a deal.",
+      receive: "You receive",
       request: "Request this review",
-      note: "Validation services—not clinical operations. Independent only when Traustia did not create the original model.",
+      note: "Our work covers evidence and analysis. Clinical operations remain with the sponsor and its research partners.",
     },
     services: [
       {
         id: "readiness",
         number: "01",
-        timing: "Before CRO work begins",
+        timing: "Before a study begins",
         title: "CRO Data & Analysis Readiness Review",
-        story: "We turn your scientific question into a specification a CRO cannot misread — protocol, endpoints, statistical analysis plan, success criteria — so the study you pay for is the study you actually need.",
+        story: "We check whether the protocol, endpoints, and statistical analysis plan you give a contract research organization (CRO) will answer your scientific question. We flag missing data requirements and unclear success criteria.",
         deliverable: "CRO Readiness Review Memo",
       },
       {
         id: "integrity",
         number: "02",
-        timing: "When CRO or lab results come back",
+        timing: "When results arrive",
         title: "CRO Output Integrity Review",
-        story: "A vendor report is an output, not a verdict. We audit it against the agreed protocol — sample flow, missing data, batch effects, deviations, analysis choices — and tell you plainly what is solid, what is fragile, and what needs rework.",
+        story: "We compare the report and underlying data with the agreed protocol. We trace samples, examine missing data and batch effects, and identify deviations that could change the conclusion.",
         deliverable: "CRO Data Integrity Review Memo",
       },
       {
         id: "validation",
         number: "03",
-        timing: "Before you rely on a biomarker or model",
+        timing: "Before relying on a result",
         title: "Independent Biomarker / Model Validation",
-        story: "We re-run and stress-test the biomarker or model under a frozen protocol, with no involvement in its original development — leakage, stability, calibration, external cohorts. You learn its real limits before someone else's diligence team does.",
+        story: "We repeat the analysis under a prespecified protocol and check for data leakage, stability, and calibration. When independent cohorts are available, we test whether the result holds in a new population.",
         deliverable: "Independent Validation Report",
       },
       {
         id: "dossier",
         number: "04",
-        timing: "Before financing, partnering, or licensing",
+        timing: "Before financing or licensing",
         title: "Financing / Partnering Evidence Dossier",
-        story: "We connect each asset claim to its underlying studies, validation status, contradictions, and open risks — a claim-by-claim evidence map built to be interrogated.",
+        story: "We connect each claim in your investor or licensing materials to the studies behind it. The dossier shows what has been verified, where findings disagree, and which questions remain open.",
         deliverable: "Traustia Evidence Dossier",
       },
     ],
-    who: {
-      kicker: "WHO WE WORK WITH",
-      title: "Who we serve",
-      lead: "If the next board meeting, financing round, or licensing conversation depends on work someone else performed, we work for you.",
-    },
-    audiences: [
-      {
-        title: "Biotech founders, CSOs & R&D leads",
-        body: "You outsource studies to CROs and labs, but there is no in-house statistics or data team to check what comes back. We are that team, on demand.",
-      },
-      {
-        title: "Teams preparing to raise, license, or partner",
-        body: "Your data room is about to face someone else's experts. We find the weaknesses first, fix what is fixable, and document what holds.",
-      },
-      {
-        title: "Investors & diligence teams",
-        body: "You are underwriting someone else's science. We independently validate the biomarker, model, or dataset behind the deal — before you commit.",
-      },
-      {
-        title: "Academic spin-offs & early-stage teams",
-        body: "The science was born in a lab. The next step is a data room. We help your evidence make that transition, first CRO handoff included.",
-      },
-    ],
-    why: {
-      kicker: "WHY TRAUSTIA",
-      title: "Why sponsors bring us in",
-      paragraphs: [
-        "Outsourced work comes back as a polished report. Whether it can carry a high-stakes decision is a different question — and answering it is our entire job.",
-        "We catch problems while they are still cheap to fix, so you walk into diligence with no surprises, and your board sees go/no-go calls backed by documented, independent review — not by the vendor's own summary of its own work.",
+    assurance: {
+      kicker: "02  /  Enterprise AI",
+      title: "Enterprise AI Security & Assurance",
+      lead: "Before an AI agent goes live or changes versions, we test whether it follows your policies when it reads data, generates a response, or takes action on someone’s behalf.",
+      reviews: [
+        { title: "Deployment readiness", body: "Map the agent’s permissions, data sources, and required approvals for one workflow." },
+        { title: "Output and action integrity", body: "Trace claims to the right source version and check that the intended action matches the user’s authority." },
+        { title: "Independent validation", body: "Repeat critical tests after changes to models, tools, or policies. Check for both unauthorized actions and mistaken denials." },
+        { title: "Governance and assurance report", body: "Document test results, unresolved risks, and release recommendations for business owners and auditors." },
       ],
-      photoAlt: "An independent review team examining biomedical evidence together.",
-      cta: "Book a scoping call",
+      inquiry: "AI Agent Security & Authorization Assessment",
+      pilot: "A pilot can cover 30 authorization cases over 2–4 weeks using simulated data in a test environment you approve.",
+      deliverable: "You receive a permissions map, test results, an estimate of review time and cost, and a recommendation on whether to launch.",
+      cta: "Discuss an AI pilot",
+      example: "Illustrative case · Life sciences",
+      question: "The report is accurate. Can the agent send it?",
+      scenarioPrompt: "An agent is ready to email a research report to a partner. Choose a condition to see how the decision changes under this example policy.",
+      cases: [
+        { label: "All approvals current", action: "Allow", reason: "The approved report version matches the file. The agent has permission to send it, and the partner is authorized to receive it now." },
+        { label: "Version unconfirmed", action: "Hold for review", reason: "The recipient is approved, but the file version is unclear. A reviewer must confirm it matches the approved report before release." },
+        { label: "Access revoked", action: "Block", reason: "The partner’s access has been revoked. Approval of the report does not authorize delivery to this recipient." },
+      ],
     },
-    whyQuestions: [
-      {
-        number: "01",
-        title: "Did the study answer your question?",
-        body: "A CRO executes the specification it receives. If intent drifted between your scientific question and their protocol, you paid for an answer to a different question.",
-      },
-      {
-        number: "02",
-        title: "Did the data survive the process?",
-        body: "Sample handling, missing data, batch effects, undocumented analysis choices — the problems that never announce themselves in a summary report.",
-      },
-      {
-        number: "03",
-        title: "Will the claim survive scrutiny?",
-        body: "Investors, partners, and regulators will put your evidence under adversarial review. Better to run that review yourself, first.",
-      },
-    ],
-    quote: {
-      ariaLabel: "The Traustia position",
-      lines: ["CROs execute. Investors interrogate.", "Traustia is the check in between — working only for you."],
+    optimization: {
+      kicker: "03  /  Research & development",
+      title: "Decision Optimization",
+      lead: "When a team can review only a fraction of today’s requests, which should come first? We study how to allocate scarce resources while keeping mandatory safety and authorization rules fixed.",
+      topics: [
+        { title: "Human review", body: "Prioritize time-sensitive requests and decide when to refresh supporting evidence. Compare delays, review costs, and missed deadlines." },
+        { title: "Regression testing", body: "After a policy change, identify the tests most likely to reveal new errors within a limited testing budget." },
+        { title: "Manufacturing and supply chains", body: "Explore how teams can schedule inspections and allocate capacity when demand or supplier lead times change." },
+      ],
+      inquiry: "Decision Optimization Research Collaboration",
+      cta: "Explore a research collaboration",
     },
     signals: {
-      kicker: "EVIDENCE SIGNALS",
-      title: "What changed — and what it changes",
-      lead: "We follow scientific, regulatory, and market developments through the question that matters to a decision-maker: does this event change what the evidence can support?",
+      kicker: "Insights",
+      title: "Evidence Signals",
+      lead: "Our briefs examine how changes in science, technology, and regulation affect the evidence behind a decision.",
       briefs: [
         {
           id: "foundation-model-traceability",
@@ -398,89 +366,61 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       ],
       editorialNote: "This illustrative educational analysis is based on cited public sources. It does not assess any named product or company and is not a formal comparability assessment, regulatory determination, or clinical, investment, or legal advice.",
     },
-    outcomesSection: {
-      kicker: "WHAT CHANGES",
-      title: "What you get out of it",
-      lead: "Four ways checked evidence changes the position you decide, raise, and negotiate from.",
-    },
-    outcomes: [
-      {
-        title: "Problems surface while they are still cheap.",
-        body: "A flawed specification or a batch effect caught early costs a revision. The same problem found during diligence can cost the deal.",
-      },
-      {
-        title: "No surprises in the data room.",
-        body: "You walk into diligence already knowing what holds, what does not, and how to answer for both.",
-      },
-      {
-        title: "Decisions your board can stand behind.",
-        body: "Go/no-go calls backed by documented, independent review — not by the vendor's own summary of its own work.",
-      },
-      {
-        title: "Money follows evidence, not narrative.",
-        body: "The right assets advance. Weak claims get fixed or retired before they consume the next raise.",
-      },
-    ],
     independence: {
-      kicker: "INDEPENDENCE BY DESIGN",
-      title: "We never validate our own work",
-      lead: "Every engagement begins in one of two lanes, and a firewall keeps them apart. That separation is what makes a Traustia validation worth showing to your investors.",
-      firewallLabel: "THE FIREWALL",
-      firewallNote: "Work performed in the Development Workspace is ineligible for independent validation by the same team.",
+      kicker: "Independence & conflicts of interest",
+      title: "We never validate our own work.",
+      lead: "Before an engagement, we check who designed the work and identify potential conflicts. Our role and the limits of our review are explicit in the written scope.",
+      firewallLabel: "External review",
+      firewallNote: "If Traustia designed or built the system, model, or analysis, an independent third party must validate it. This includes any AI authorization tools we develop.",
     },
     engagementModels: [
       {
-        label: "MODE 01",
-        title: "Embedded Quantitative Partner",
-        role: "Traustia helps shape or execute the work.",
-        independence: "Not represented as independent validation",
-        workspace: "Development Workspace",
+        label: "Advisory work",
+        title: "Design and development",
+        role: "We help your team shape the work.",
+        independence: "Advisory findings only",
+        workspace: "Reporting scope",
         responsibilities: [
-          "Protocol and endpoint development",
-          "Analysis design, execution, and interpretation",
-          "Readiness work before CRO handoff",
+          "Define study endpoints and analysis plans",
+          "Specify AI permissions and approval requirements",
+          "Explore resource allocation and scheduling options",
         ],
       },
       {
-        label: "MODE 02",
-        title: "Independent Validation Partner",
-        role: "Traustia reviews work it did not create.",
-        independence: "May be represented as independent",
-        workspace: "Independent Validation Workspace",
+        label: "Assurance work",
+        title: "Independent validation",
+        role: "We assess work created by your team or a third party.",
+        independence: "Independent findings for the agreed scope",
+        workspace: "Reporting scope",
         responsibilities: [
-          "No participation in original model development",
-          "Frozen protocol, reproducible rerun, and integrity review",
-          "Explicit evidence state, risks, and claim boundary",
+          "Agree on criteria before testing begins",
+          "Repeat analyses or test agent behavior against policy",
+          "Report limitations, exceptions, and unresolved risks",
         ],
       },
     ],
-    ctaBand: {
-      ariaLabel: "Start a review",
-      title: "What decision is in front of you?",
-      cta: "Start the conversation",
-    },
     contact: {
-      kicker: "START WITH THE DECISION",
-      title: "Start a review",
-      body: "A financing round. A licensing conversation. A go/no-go on the lead asset. A CRO contract about to be signed. Tell us the decision and where the evidence stands — we will tell you which review fits, what it covers, and what it would take.",
-      service: "Service",
-      selectReview: "Select a review",
-      notSure: "Not sure yet",
+      kicker: "Contact Traustia",
+      title: "What decision are you facing?",
+      body: "Tell us about your study, AI workflow, or research question and when you need to decide. Please leave out confidential data, patient information, and credentials.",
+      service: "Area of interest",
+      selectReview: "Select a topic",
+      notSure: "General inquiry",
       name: "Name",
       workEmail: "Work email",
       organization: "Organization",
-      decisionQuestion: "Decision and evidence question",
-      placeholder: "What decision is approaching, and what evidence needs review?",
+      decisionQuestion: "Project or question",
+      placeholder: "What do you need to verify, and by when?",
       honeypot: "Website",
-      disclaimer: "This prepares an email in your email application. Nothing is stored on this website.",
-      button: "Start the conversation",
-      status: "Your inquiry has been prepared.",
+      disclaimer: "Review and send the draft in your email app. This site does not store your inquiry.",
+      button: "Prepare email",
+      status: "Send the draft in your email app. If it didn’t open, use our email address directly.",
       subjectPrefix: "Traustia inquiry",
       emailLabels: {
         name: "Name",
         email: "Email",
         organization: "Organization",
-        service: "Service",
+        service: "Area of interest",
         notProvided: "Not provided",
       },
     },
@@ -490,7 +430,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       founderRole: "Founder & CEO",
       personalProfileLabel: "Personal website · Research, teaching & mentorship",
       copyright: "© 2026 Traustia. All rights reserved.",
-      disclaimer: "Validation services—not clinical operations, regulatory certification, or legal advice.",
+      disclaimer: "Our assessments exclude clinical operations, regulatory certification, and legal advice.",
     },
   },
   "zh-TW": {
@@ -507,128 +447,113 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       skipToMain: "跳至主要內容",
     },
     navigation: [
-      { label: "服務項目", href: "#services" },
-      { label: "服務對象", href: "#who" },
-      { label: "為何選擇 Traustia", href: "#why" },
-      { label: "證據訊號", href: "#signals" },
-      { label: "獨立性", href: "#independence" },
-      { label: "聯絡我們", href: "#contact" },
+      { label: "生醫證據驗證", href: "#services" },
+      { label: "企業 AI 安全", href: "#enterprise-ai" },
+      { label: "決策最佳化", href: "#optimization" },
+      { label: "產業洞察", href: "#signals" },
+      { label: "獨立性原則", href: "#independence" },
     ],
-    headerCta: "預約初步諮詢",
+    headerCta: "聯絡我們",
+    metadata: {
+      title: "Traustia｜AI 安全、證據驗證與決策最佳化",
+      description: "Traustia 提供生醫證據驗證與企業 AI 代理安全及授權評估，並研究如何在不確定的環境下，兼顧安全、成本與時效。",
+    },
     hero: {
-      tagline: "經得起檢驗的證據。",
-      eyebrow: "委託方生醫證據驗證",
-      headline: ["您的 CRO 已交付報告。", "我們驗證報告背後的證據。"],
-      opening: "Traustia 是服務生技委託方的獨立審查團隊。在推進資產、啟動募資或簽署授權合作之前，我們檢驗支撐決策的委外科學工作是否真正成立——包括研究設計、資料完整性、生物標誌與模型。",
-      primaryCta: "預約初步諮詢",
-      secondaryCta: "查看四項服務",
-      audience: "服務對象：生技創辦人與 CSO · 募資與商務開發團隊 · 投資人 · 學術衍生新創",
-      routeAria: "Traustia 的四項服務：準備、審查、驗證、支持主張",
-      route: ["準備", "審查", "驗證", "支持主張"],
-      conceptAria: "研究證據經過獨立驗證，形成可支持穩健商業決策的決策級證據。",
-      concept: ["研究證據", "獨立驗證", "決策級證據"],
-      boundary: "我們提供驗證服務，不承接臨床營運。只有在 Traustia 未參與原始模型開發時，才能稱為獨立驗證。",
+      eyebrow: "AI 安全、證據驗證與決策最佳化",
+      headline: ["經得起", "檢驗的證據。"],
+      opening: "Traustia 協助企業驗證生醫證據，檢驗 AI 代理是否在授權範圍內行動，並研究如何將有限的審查時間用在最關鍵的決策上。",
+      primaryCta: "洽談合作",
+      secondaryCta: "我們的使命",
+      areasLabel: "三大業務方向",
+      areas: ["審查研究成果與模型", "檢驗 AI 代理的操作權限", "探索產學研究合作"],
+    },
+    purpose: {
+      missionLabel: "我們的使命",
+      mission: "我們驗證關鍵證據、保障 AI 自主行動的安全，並在不確定的環境下尋求最佳方案，協助組織做出經得起檢驗的決策。",
+      visionLabel: "我們的願景",
+      vision: "我們期望未來每一項影響重大的 AI 決策，都有可信的證據、適當的授權，以及權責明確的人工監督。",
     },
     servicesSection: {
-      kicker: "四項服務",
-      title: "我們提供的服務",
-      lead: "在證據最容易失真的四個時點，提供相對應的審查。每一次合作都會形成一份可交付董事會、投資人或合作夥伴的書面紀錄。",
-      receive: "您將收到",
-      request: "申請此項審查",
-      note: "我們提供驗證服務，不承接臨床營運。只有在 Traustia 未參與原始模型開發時，才能稱為獨立驗證。",
+      kicker: "01  /  生命科學",
+      title: "生醫證據驗證",
+      lead: "從委託研究、推進研發到募資與授權合作，我們協助生技公司、研究團隊與投資人判斷現有證據能支持哪些結論。",
+      receive: "交付成果",
+      request: "洽詢這項審查",
+      note: "我們負責證據與分析的審查。臨床試驗的執行由委託方及其研究夥伴負責。",
     },
     services: [
       {
         id: "readiness",
         number: "01",
-        timing: "CRO 工作開始之前",
+        timing: "委託研究前",
         title: "CRO 資料與分析就緒度審查",
-        story: "我們把您的科學問題轉化為 CRO 不易誤解的工作規格——包括試驗計畫、終點、統計分析計畫與成功標準——確保您付費執行的研究，正是您真正需要的研究。",
+        story: "我們檢視交給受託研究機構（CRO）的研究計畫、評估指標與統計分析方法，確認設計能否回答研究問題，並指出仍需補充的資料需求與成功標準。",
         deliverable: "CRO 就緒度審查備忘錄",
       },
       {
         id: "integrity",
         number: "02",
-        timing: "CRO 或實驗室結果交付之後",
+        timing: "收到研究成果後",
         title: "CRO 交付成果完整性審查",
-        story: "供應商報告是輸出，不是結論。我們依照原訂計畫審查樣本流、遺失資料、批次效應、偏差與分析選擇，清楚說明哪些結果穩固、哪些脆弱，以及哪些需要重做。",
+        story: "我們依原訂計畫核對報告與原始資料，追查樣本流向、遺漏值、批次效應與執行偏差，說明哪些問題可能影響研究結論。",
         deliverable: "CRO 資料完整性審查備忘錄",
       },
       {
         id: "validation",
         number: "03",
-        timing: "在採信生物標誌或模型之前",
-        title: "生物標誌／模型獨立驗證",
-        story: "我們在不參與原始開發的前提下，依照凍結計畫重新執行並壓力測試生物標誌或模型，包括資料洩漏、穩定性、校準與外部世代驗證，讓您在別人的盡職調查團隊發現之前，先了解真實界限。",
+        timing: "採用生物標記或模型前",
+        title: "生物標記／模型獨立驗證",
+        story: "我們依事先訂定的計畫重做分析，檢查資料洩漏、穩定性與模型校準。若有獨立的外部資料，也會檢驗結果能否適用於其他族群。",
         deliverable: "獨立驗證報告",
       },
       {
         id: "dossier",
         number: "04",
-        timing: "募資、合作或授權之前",
+        timing: "募資或授權洽談前",
         title: "募資／合作證據檔案",
-        story: "我們把每一項資產主張與其研究來源、驗證狀態、矛盾證據及未解風險連結起來，形成一份可逐項檢驗的證據地圖。",
+        story: "我們將募資或授權文件中的每一項主張對應到研究來源，列出已驗證的結果、相互矛盾的證據與尚待釐清的風險。",
         deliverable: "Traustia 證據檔案",
       },
     ],
-    who: {
-      kicker: "合作對象",
-      title: "我們服務的對象",
-      lead: "若下一次董事會、募資或授權談判仰賴他人執行的工作，Traustia 就是站在您這一邊的審查團隊。",
-    },
-    audiences: [
-      {
-        title: "生技創辦人、CSO 與研發主管",
-        body: "您把研究委外給 CRO 與實驗室，但內部缺少統計或資料團隊檢查交付成果。我們可按需成為這支團隊。",
-      },
-      {
-        title: "準備募資、授權或合作的團隊",
-        body: "您的資料室即將面對對方的專家。我們先找出弱點、修正可修正之處，並記錄真正成立的證據。",
-      },
-      {
-        title: "投資人與盡職調查團隊",
-        body: "您正在評估他人的科學主張。我們在承諾資金之前，獨立驗證交易背後的生物標誌、模型或資料集。",
-      },
-      {
-        title: "學術衍生與早期團隊",
-        body: "科學成果誕生於實驗室，下一站卻是資料室。我們協助證據完成這段轉換，也包含第一次 CRO 交接。",
-      },
-    ],
-    why: {
-      kicker: "為何選擇 TRAUSTIA",
-      title: "委託方為何會找我們",
-      paragraphs: [
-        "委外工作通常以一份精美報告回到您手上。但它是否足以承擔高風險決策，是另一個問題——而回答這個問題，就是我們的工作。",
-        "我們在問題仍然容易修正、成本仍低時找出風險，讓您進入盡職調查時沒有意外；董事會看到的 go/no-go 建議，來自有紀錄的獨立審查，而不是供應商對自己工作的摘要。",
+    assurance: {
+      kicker: "02  /  企業 AI",
+      title: "企業 AI 安全與獨立驗證",
+      lead: "我們在 AI 代理上線或改版前，測試它讀取資料、產生內容及代表使用者執行任務時，是否遵守企業政策與授權規範。",
+      reviews: [
+        { title: "上線準備評估", body: "針對一項工作流程，釐清 AI 代理的權限、資料來源與必要的核准程序。" },
+        { title: "輸出與行動完整性審查", body: "追溯結論所引用的資料版本，並核對預定執行的操作是否在使用者的授權範圍內。" },
+        { title: "獨立驗證與回歸測試", body: "模型、工具或政策變動後，重測關鍵情境，找出未經授權的操作及遭誤拒的合法請求。" },
+        { title: "治理與驗證報告", body: "彙整測試結果、未解風險與上線建議，供業務主管與稽核人員查閱。" },
       ],
-      photoAlt: "獨立審查團隊共同檢視生醫證據。",
-      cta: "預約初步諮詢",
+      inquiry: "AI 代理安全與授權評估",
+      pilot: "試點可規劃為期 2 至 4 週，在您核准的測試環境中使用模擬資料，檢驗 30 個授權案例。",
+      deliverable: "您將收到權限對照表、測試結果、人工審查工時與成本估算，以及是否適合上線的建議。",
+      cta: "洽談 AI 評估試點",
+      example: "情境示例 · 生命科學",
+      question: "報告內容正確，AI 代理就能寄出嗎？",
+      scenarioPrompt: "AI 代理準備將研究報告寄給合作夥伴。選擇不同條件，看看在這套示範政策下，寄送決策會如何改變。",
+      cases: [
+        { label: "核准均有效", action: "允許寄送", reason: "檔案與核准的報告版本一致，AI 代理有寄送權限，合作夥伴目前也有權接收這份報告。" },
+        { label: "版本未確認", action: "暫緩並轉人工審查", reason: "收件人雖已獲授權，但檔案版本尚未確認。審查人員須先核對檔案與核准版本是否一致。" },
+        { label: "已撤銷權限", action: "禁止寄送", reason: "合作夥伴的存取權已遭撤銷。即使報告已經核准，AI 代理仍無權將它寄給這位收件人。" },
+      ],
     },
-    whyQuestions: [
-      {
-        number: "01",
-        title: "研究真的回答了您的問題嗎？",
-        body: "CRO 會執行收到的規格。如果科學問題與試驗計畫之間發生意圖偏移，您付費得到的可能是另一個問題的答案。",
-      },
-      {
-        number: "02",
-        title: "資料在流程中仍然完整嗎？",
-        body: "樣本處理、遺失資料、批次效應與未記錄的分析選擇，往往不會出現在摘要報告裡。",
-      },
-      {
-        number: "03",
-        title: "這項主張經得起檢驗嗎？",
-        body: "投資人、合作夥伴與監管單位都會以對抗式方式審查證據。最好先由您自己完成這場審查。",
-      },
-    ],
-    quote: {
-      ariaLabel: "Traustia 的定位",
-      lines: ["CRO 負責執行，投資人負責追問。", "Traustia 是兩者之間、只為您工作的驗證關卡。"],
+    optimization: {
+      kicker: "03  /  研究與開發",
+      title: "決策最佳化",
+      lead: "當審查人力只能處理當天部分請求時，哪些應該優先？我們研究如何在嚴格遵守安全與授權規範的前提下，分配有限的時間、人力與預算。",
+      topics: [
+        { title: "人工審查與證據更新", body: "安排急件的審查順序與重新查證的時機，比較各種方案的等待時間、審查成本與逾期件數。" },
+        { title: "回歸測試", body: "企業政策變動後，在有限的測試預算內，優先選出最可能揭露新問題的案例。" },
+        { title: "製造與供應鏈", body: "探討需求或供應商交期變動時，如何調整檢驗排程與產能配置。" },
+      ],
+      inquiry: "決策最佳化研究合作",
+      cta: "洽談研究合作",
     },
     signals: {
-      kicker: "證據訊號",
-      title: "不只看見變化，更看見它改變了什麼",
-      lead: "我們追蹤科學、監管與市場事件，但不止於摘要新聞。Traustia 關心的是：這件事是否改變了現有證據能夠支持的主張與決策？",
+      kicker: "產業洞察",
+      title: "證據觀點",
+      lead: "透過專題短評，探討科學、技術與法規的變動如何影響企業決策所依據的證據。",
       briefs: [
         {
           id: "foundation-model-traceability",
@@ -696,89 +621,61 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       ],
       editorialNote: "本文為以所列公開來源為基礎的示例性教育分析，不針對任何具名產品或公司，也不構成正式 comparability assessment、監管判定、臨床、投資或法律意見。",
     },
-    outcomesSection: {
-      kicker: "改變的是什麼",
-      title: "您將得到什麼",
-      lead: "經過審查的證據，會從四個層面改變您做決策、募資與談判的位置。",
-    },
-    outcomes: [
-      {
-        title: "在修正成本仍低時發現問題。",
-        body: "規格錯誤或批次效應若提早發現，只需要修正；若在盡職調查才被發現，可能讓整筆交易失敗。",
-      },
-      {
-        title: "資料室不再出現意外。",
-        body: "進入盡職調查之前，您已經知道哪些主張成立、哪些不成立，以及如何說明兩者。",
-      },
-      {
-        title: "董事會能夠承擔的決策。",
-        body: "Go/no-go 決策有完整且獨立的審查紀錄支持，而不是依賴供應商對自身工作的摘要。",
-      },
-      {
-        title: "資金跟著證據，而不是故事。",
-        body: "真正有價值的資產繼續推進；薄弱主張則在消耗下一輪資金前被修正或終止。",
-      },
-    ],
     independence: {
-      kicker: "以制度確保獨立性",
-      title: "我們不驗證自己開發的工作",
-      lead: "每一項合作一開始就進入兩條不同路徑之一，並由防火牆分隔。這項分離，正是 Traustia 驗證值得向投資人展示的原因。",
-      firewallLabel: "防火牆",
-      firewallNote: "由開發工作區完成的工作，不得再由同一團隊進行獨立驗證。",
+      kicker: "獨立性與利益衝突",
+      title: "我們不為自己開發的成果做獨立驗證。",
+      lead: "合作前，我們會確認原始設計與開發者，釐清潛在利益衝突，並在書面約定中載明 Traustia 的角色與審查範圍。",
+      firewallLabel: "外部驗證",
+      firewallNote: "凡由 Traustia 設計或開發的系統、模型及分析方法，均須由獨立第三方驗證。我們自行開發的 AI 授權工具也適用此原則。",
     },
     engagementModels: [
       {
-        label: "模式 01",
-        title: "嵌入式量化合作夥伴",
-        role: "Traustia 協助設計或執行工作。",
-        independence: "不得稱為獨立驗證",
-        workspace: "開發工作區",
+        label: "顧問服務",
+        title: "設計與開發",
+        role: "我們協助您的團隊規劃與執行專案。",
+        independence: "僅提供顧問意見",
+        workspace: "報告性質",
         responsibilities: [
-          "試驗計畫與終點設計",
-          "分析設計、執行與解釋",
-          "CRO 交接前的就緒度工作",
+          "制定研究指標與分析計畫",
+          "定義 AI 操作權限與核准條件",
+          "探討資源分配與排程方案",
         ],
       },
       {
-        label: "模式 02",
-        title: "獨立驗證合作夥伴",
-        role: "Traustia 審查未由自身建立的工作。",
-        independence: "可稱為獨立驗證",
-        workspace: "獨立驗證工作區",
+        label: "驗證服務",
+        title: "獨立驗證",
+        role: "我們評估由您的團隊或第三方開發的成果。",
+        independence: "針對約定範圍提出獨立驗證結果",
+        workspace: "報告性質",
         responsibilities: [
-          "不參與原始模型開發",
-          "依凍結計畫重跑並進行完整性審查",
-          "明確說明證據狀態、風險與主張界限",
+          "測試前確認驗證標準",
+          "重做分析或依企業政策測試 AI 代理行為",
+          "記錄適用限制、例外情況與未解風險",
         ],
       },
     ],
-    ctaBand: {
-      ariaLabel: "啟動審查",
-      title: "您目前面對的是哪一項決策？",
-      cta: "開始對話",
-    },
     contact: {
-      kicker: "從決策開始",
-      title: "啟動審查",
-      body: "募資、授權談判、主要資產的 go/no-go，或即將簽署的 CRO 合約。告訴我們即將做出的決策，以及目前證據的狀態；我們會說明最合適的審查、涵蓋範圍與所需條件。",
-      service: "服務項目",
-      selectReview: "選擇一項審查",
-      notSure: "尚未確定",
+      kicker: "聯絡 Traustia",
+      title: "您正面臨什麼決策？",
+      body: "請簡述您的研究、AI 工作流程或合作構想，以及預計做出決定的時間。請勿提供機密資料、病患資訊或登入憑證。",
+      service: "洽詢項目",
+      selectReview: "選擇洽詢主題",
+      notSure: "一般洽詢",
       name: "姓名",
       workEmail: "工作電子郵件",
       organization: "機構",
-      decisionQuestion: "決策與證據問題",
-      placeholder: "即將做出什麼決策？哪些證據需要審查？",
+      decisionQuestion: "專案或問題",
+      placeholder: "您希望在何時之前確認哪些事項？",
       honeypot: "網站",
-      disclaimer: "這會在您的電子郵件應用程式中準備一封郵件；本網站不會儲存任何內容。",
-      button: "開始對話",
-      status: "您的詢問郵件已準備完成。",
-      subjectPrefix: "Traustia 服務詢問",
+      disclaimer: "請在您的電子郵件程式中確認並寄出草稿。本網站不會儲存洽詢內容。",
+      button: "建立郵件草稿",
+      status: "請在電子郵件程式中寄出草稿。若程式未開啟，請直接來信。",
+      subjectPrefix: "Traustia 合作洽詢",
       emailLabels: {
         name: "姓名",
         email: "電子郵件",
         organization: "機構",
-        service: "服務項目",
+        service: "洽詢項目",
         notProvided: "未提供",
       },
     },
@@ -788,7 +685,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       founderRole: "創辦人暨執行長",
       personalProfileLabel: "個人網站 · 研究、教學與科研指導",
       copyright: "© 2026 Traustia。保留所有權利。",
-      disclaimer: "本公司提供驗證服務，不提供臨床營運、監管認證或法律意見。",
+      disclaimer: "我們的評估範圍不包括臨床試驗執行、法規認證與法律意見。",
     },
   },
 };

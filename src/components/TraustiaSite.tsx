@@ -5,11 +5,11 @@ import {
   siteConfig,
   siteCopy,
   type Locale,
-  type ServiceId,
+  type InquiryId,
   type SiteCopy,
 } from "../config/siteData";
 
-type ServiceSelection = ServiceId | "not-sure" | "";
+type ServiceSelection = InquiryId | "not-sure" | "";
 
 function BrandMark() {
   return (
@@ -79,10 +79,19 @@ function Header({ locale, copy, onLocaleChange }: { locale: Locale; copy: SiteCo
     return () => window.removeEventListener("scroll", update);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
+
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="nav-shell">
-        <a className="wordmark" href="#top" aria-label={copy.accessibility.home}>
+        <a className="wordmark" href="#top" onClick={() => setMenuOpen(false)} aria-label={copy.accessibility.home}>
           <BrandMark />
           <span>TRAUSTIA</span>
         </a>
@@ -213,53 +222,61 @@ function SectionHead({ id, kicker, title }: { id: string; kicker: string; title:
 }
 
 function Hero({ copy }: { copy: SiteCopy }) {
+  const { hero, servicesSection, assurance, optimization } = copy;
+  const areas = [
+    { href: "#services", title: servicesSection.title },
+    { href: "#enterprise-ai", title: assurance.title },
+    { href: "#optimization", title: optimization.title },
+  ];
+
   return (
     <section className="hero" id="top">
       <div className="container hero-stage">
         <div className="hero-story">
-          <div className="hero-brand">
-            <span className="hero-brand-lockup"><BrandMark /><span>TRAUSTIA</span></span>
-            <i aria-hidden="true" />
-            <p className="hero-tagline">{copy.hero.tagline}</p>
-          </div>
-          <p className="eyebrow">{copy.hero.eyebrow}</p>
-          <h1><span>{copy.hero.headline[0]}</span><em>{copy.hero.headline[1]}</em></h1>
-          <p className="hero-opening">{copy.hero.opening}</p>
+          <p className="eyebrow">{hero.eyebrow}</p>
+          <h1>{hero.headline[0]}<em>{hero.headline[1]}</em></h1>
+          <p className="hero-opening">{hero.opening}</p>
           <div className="hero-actions">
-            <a className="button button-filled" href="#contact">{copy.hero.primaryCta}</a>
-            <a className="text-link" href="#services">{copy.hero.secondaryCta} <span aria-hidden="true">↓</span></a>
-          </div>
-          <div className="hero-meta">
-            <p className="hero-audience">{copy.hero.audience}</p>
-            <p className="hero-route" aria-label={copy.hero.routeAria}>
-              {copy.hero.route.map((label, index) => (
-                <span className="route-step" key={label}>
-                  <span><b>{String(index + 1).padStart(2, "0")}</b>{label}</span>
-                  {index < copy.hero.route.length - 1 ? <i aria-hidden="true">→</i> : null}
-                </span>
-              ))}
-            </p>
+            <a className="button button-filled" href="#contact">{hero.primaryCta} <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="#why">{hero.secondaryCta} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure className="hero-concept-figure">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="traustia-evidence-security-engine.webp" alt={copy.hero.conceptAria} />
-          <figcaption aria-hidden="true">
-            {copy.hero.concept.map((label, index) => (
-              <span key={label}>
-                <b>{label}</b>
-                {index < copy.hero.concept.length - 1 ? <i>→</i> : null}
-              </span>
-            ))}
-          </figcaption>
-        </figure>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-art" src="traustia-evidence-security-engine.webp" alt="" fetchPriority="high" />
       </div>
-      <p className="container hero-boundary">{copy.hero.boundary}</p>
+      <nav className="container areas" aria-label={hero.areasLabel} id="who">
+        {areas.map((area, index) => (
+          <a key={area.href} href={area.href}>
+            <span className="area-number" aria-hidden="true">0{index + 1}</span>
+            <span className="area-title">{area.title}</span>
+            <span className="area-description">{hero.areas[index]}</span>
+            <span className="area-arrow" aria-hidden="true">↓</span>
+          </a>
+        ))}
+      </nav>
     </section>
   );
 }
 
-function Services({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: ServiceId) => void }) {
+function Purpose({ copy }: { copy: SiteCopy }) {
+  const { purpose } = copy;
+  return (
+    <section id="why" className="purpose" aria-labelledby="mission-title">
+      <div className="container purpose-grid">
+        <div>
+          <h2 id="mission-title" className="section-label">{purpose.missionLabel}</h2>
+          <p>{purpose.mission}</p>
+        </div>
+        <div>
+          <h2 className="section-label">{purpose.visionLabel}</h2>
+          <p>{purpose.vision}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
   return (
     <section className="section services-block" id="services" aria-labelledby="services-title">
       <div className="container">
@@ -282,61 +299,79 @@ function Services({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: ServiceId
   );
 }
 
-function WhoWeServe({ copy }: { copy: SiteCopy }) {
+function AuthorizationExample({ assurance }: { assurance: SiteCopy["assurance"] }) {
+  const [choice, setChoice] = useState(0);
+  const scenario = assurance.cases[choice];
   return (
-    <section className="section audiences" id="who" aria-labelledby="who-title">
-      <div className="container">
-        <SectionHead id="who-title" kicker={copy.who.kicker} title={copy.who.title} />
-        <p className="sec-lead">{copy.who.lead}</p>
-        <div className="tile-grid">
-          {copy.audiences.map((audience) => (
-            <article className="tile" key={audience.title}>
-              <h3>{audience.title}</h3>
-              <p>{audience.body}</p>
-            </article>
-          ))}
-        </div>
+    <aside className="case-study" aria-labelledby="case-question">
+      <p className="section-label">{assurance.example}</p>
+      <h3 id="case-question">{assurance.question}</h3>
+      <p id="case-prompt">{assurance.scenarioPrompt}</p>
+      <div className="case-choices" role="group" aria-labelledby="case-prompt">
+        {assurance.cases.map((item, index) => (
+          <button type="button" key={index} aria-pressed={choice === index} onClick={() => setChoice(index)}>
+            {item.label}
+          </button>
+        ))}
       </div>
-    </section>
+      <div className="case-result" role="status" aria-atomic="true">
+        <strong>{scenario.action}</strong>
+        <p>{scenario.reason}</p>
+      </div>
+    </aside>
   );
 }
 
-function WhyTraustia({ copy }: { copy: SiteCopy }) {
+function Assurance({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
+  const { assurance } = copy;
   return (
-    <section className="section why" id="why" aria-labelledby="why-title">
-      <div className="container why-grid">
-        <div className="why-left">
-          <SectionHead id="why-title" kicker={copy.why.kicker} title={copy.why.title} />
-          {copy.why.paragraphs.map((paragraph) => <p className="why-copy" key={paragraph}>{paragraph}</p>)}
-          <figure className="why-review-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="traustia-independent-evidence-review-b.webp" alt={copy.why.photoAlt} />
-          </figure>
-          <a className="button button-filled" href="#contact">{copy.why.cta}</a>
-        </div>
-        <div className="why-right">
-          {copy.whyQuestions.map((question) => (
-            <article className="qa-item" key={question.number}>
-              <span className="qa-badge" aria-hidden="true">{question.number}</span>
-              <div>
-                <h3>{question.title}</h3>
-                <p>{question.body}</p>
+    <section className="section assurance" id="enterprise-ai" aria-labelledby="assurance-title">
+      <div className="container">
+        <SectionHead id="assurance-title" kicker={assurance.kicker} title={assurance.title} />
+        <p className="sec-lead">{assurance.lead}</p>
+        <div className="assurance-grid">
+          <div className="review-list">
+            {assurance.reviews.map((review) => (
+              <div key={review.title}>
+                <h3>{review.title}</h3>
+                <p>{review.body}</p>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
+          <AuthorizationExample assurance={assurance} />
+        </div>
+        <div className="pilot">
+          <div>
+            <h3>{assurance.inquiry}</h3>
+            <p>{assurance.pilot} {assurance.deliverable}</p>
+          </div>
+          <a className="button button-filled" href="#contact" onClick={() => onSelect("ai-assessment")}>
+            {assurance.cta} <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-function QuoteBand({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
+function Optimization({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
+  const { optimization } = copy;
   return (
-    <section className="quote-band" aria-label={copy.quote.ariaLabel}>
+    <section className="section optimization" id="optimization" aria-labelledby="optimization-title">
       <div className="container">
-        <p className="quote-text">
-          {locale === "zh-TW" ? "「" : "“"}{copy.quote.lines[0]}<br />{copy.quote.lines[1]}{locale === "zh-TW" ? "」" : "”"}
-        </p>
+        <SectionHead id="optimization-title" kicker={optimization.kicker} title={optimization.title} />
+        <p className="sec-lead">{optimization.lead}</p>
+        <div className="research-grid">
+          {optimization.topics.map((topic) => (
+            <div key={topic.title}>
+              <h3>{topic.title}</h3>
+              <p>{topic.body}</p>
+            </div>
+          ))}
+        </div>
+        <a className="text-link" href="#contact" onClick={() => onSelect("optimization")}>
+          {optimization.cta} <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );
@@ -407,25 +442,6 @@ function EvidenceSignals({ copy }: { copy: SiteCopy }) {
   );
 }
 
-function Outcomes({ copy }: { copy: SiteCopy }) {
-  return (
-    <section className="section outcomes" aria-labelledby="outcomes-title">
-      <div className="container">
-        <SectionHead id="outcomes-title" kicker={copy.outcomesSection.kicker} title={copy.outcomesSection.title} />
-        <p className="sec-lead">{copy.outcomesSection.lead}</p>
-        <div className="tile-grid">
-          {copy.outcomes.map((outcome) => (
-            <article className="tile" key={outcome.title}>
-              <h3>{outcome.title}</h3>
-              <p>{outcome.body}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function EngagementModels({ copy }: { copy: SiteCopy }) {
   return (
     <section className="section engagements" id="independence" aria-labelledby="engagement-title">
@@ -452,20 +468,14 @@ function EngagementModels({ copy }: { copy: SiteCopy }) {
   );
 }
 
-function CtaBand({ copy }: { copy: SiteCopy }) {
-  return (
-    <section className="cta-band" aria-label={copy.ctaBand.ariaLabel}>
-      <div className="container cta-band-inner">
-        <i className="cta-bar" aria-hidden="true" />
-        <p className="cta-title">{copy.ctaBand.title}</p>
-        <a className="button button-inverse" href="#contact">{copy.ctaBand.cta}</a>
-      </div>
-    </section>
-  );
-}
-
 function Contact({ copy, selectedService, onServiceChange }: { copy: SiteCopy; selectedService: ServiceSelection; onServiceChange: (value: ServiceSelection) => void }) {
   const [status, setStatus] = useState<"idle" | "ready">("idle");
+
+  const topics: { id: InquiryId; title: string }[] = [
+    ...copy.services,
+    { id: "ai-assessment", title: copy.assurance.inquiry },
+    { id: "optimization", title: copy.optimization.inquiry },
+  ];
 
   const composeInquiry = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -481,7 +491,7 @@ function Contact({ copy, selectedService, onServiceChange }: { copy: SiteCopy; s
 
     const service = serviceId === "not-sure"
       ? copy.contact.notSure
-      : copy.services.find((item) => item.id === serviceId)?.title ?? serviceId;
+      : topics.find((item) => item.id === serviceId)?.title ?? serviceId;
     const subject = encodeURIComponent(`${copy.contact.subjectPrefix} — ${service}`);
     const body = encodeURIComponent([
       `${copy.contact.emailLabels.name}: ${name}`,
@@ -501,13 +511,14 @@ function Contact({ copy, selectedService, onServiceChange }: { copy: SiteCopy; s
         <div className="contact-heading">
           <SectionHead id="contact-title" kicker={copy.contact.kicker} title={copy.contact.title} />
           <p>{copy.contact.body}</p>
+          <a className="text-link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
         </div>
-        <form className="contact-form" onSubmit={composeInquiry}>
+        <form className="contact-form" onChange={() => setStatus("idle")} onSubmit={composeInquiry}>
           <label>
             <span>{copy.contact.service}</span>
             <select name="service" required value={selectedService} onChange={(event) => onServiceChange(event.target.value as ServiceSelection)}>
               <option value="" disabled>{copy.contact.selectReview}</option>
-              {copy.services.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}
+              {topics.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}
               <option value="not-sure">{copy.contact.notSure}</option>
             </select>
           </label>
@@ -547,6 +558,8 @@ function Footer({ copy }: { copy: SiteCopy }) {
         </div>
         <nav aria-label={copy.accessibility.footerNavigation}>
           {copy.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+          <a href="#why">{copy.purpose.missionLabel}</a>
+          <a href="#contact">{copy.headerCta}</a>
           <a href="/iris/">{copy.footer.profileLabel}</a>
         </nav>
       </div>
@@ -590,21 +603,21 @@ export function TraustiaSite() {
 
     document.documentElement.lang = locale === "zh-TW" ? "zh-Hant-TW" : "en";
     document.documentElement.dataset.locale = locale;
-    document.title = locale === "zh-TW"
-      ? "Traustia｜生醫證據驗證"
-      : "Traustia | Biomedical Evidence Validation";
-
-    const description = locale === "zh-TW"
-      ? "Traustia 為生技委託方提供 CRO 就緒度審查、交付成果完整性審查、生物標誌與模型獨立驗證，以及募資／合作證據檔案。"
-      : "Traustia provides sponsor-side CRO readiness and output reviews, independent biomarker and model validation, and evidence dossiers for financing and partnering.";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.title = copy.metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", copy.metadata.description);
 
     window.localStorage.setItem("traustia-locale", locale);
     const url = new URL(window.location.href);
     if (locale === "zh-TW") url.searchParams.set("lang", "zh-TW");
     else url.searchParams.delete("lang");
     window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [locale, localeReady]);
+  }, [copy, locale, localeReady]);
+
+  useEffect(() => {
+    if (!localeReady || !window.location.hash) return;
+    // Resolve shared links after the localized content has determined the page height.
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, [localeReady]);
 
   return (
     <>
@@ -616,13 +629,11 @@ export function TraustiaSite() {
       <main id="main-content">
         <Hero copy={copy} />
         <Services copy={copy} onSelect={setSelectedService} />
-        <WhoWeServe copy={copy} />
-        <WhyTraustia copy={copy} />
-        <QuoteBand locale={locale} copy={copy} />
+        <Assurance copy={copy} onSelect={setSelectedService} />
+        <Optimization copy={copy} onSelect={setSelectedService} />
+        <Purpose copy={copy} />
         <EvidenceSignals copy={copy} />
-        <Outcomes copy={copy} />
         <EngagementModels copy={copy} />
-        <CtaBand copy={copy} />
         <Contact copy={copy} selectedService={selectedService} onServiceChange={setSelectedService} />
       </main>
       <Footer copy={copy} />

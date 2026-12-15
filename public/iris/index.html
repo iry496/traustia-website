@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06121e">
   <title>Iris Yang | Founder &amp; CEO, Traustia</title>
-  <meta name="description" content="Connect with Iris Yang, Founder & CEO of Traustia and Doctor of Technology candidate at Purdue University.">
+  <meta name="description" content="Connect with Iris Yang, Founder &amp; CEO of Traustia. AI security, evidence validation and decision optimization.">
   <link rel="canonical" href="https://traustia.com/iris/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Iris Yang | Founder & CEO, Traustia">
-  <meta property="og:description" content="Independent biomedical evidence validation. Evidence you can defend.">
+  <meta property="og:description" content="AI security, evidence validation and decision optimization. Evidence you can defend.">
   <meta property="og:url" content="https://traustia.com/iris/">
   <meta property="og:image" content="https://traustia.com/iris/iris-yang.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Iris Yang | Founder & CEO, Traustia">
-  <meta name="twitter:description" content="Independent biomedical evidence validation. Evidence you can defend.">
+  <meta name="twitter:description" content="AI security, evidence validation and decision optimization. Evidence you can defend.">
   <meta name="twitter:image" content="https://traustia.com/iris/iris-yang.jpg">
   <script type="application/ld+json">
     {
@@ -27,7 +27,7 @@
       "url": "https://traustia.com/iris/",
       "image": "https://traustia.com/iris/iris-yang.jpg",
       "worksFor": { "@type": "Organization", "name": "Traustia", "url": "https://traustia.com/" },
-      "affiliation": { "@type": "CollegeOrUniversity", "name": "Purdue University" },
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "California State University, Los Angeles" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Harvard University" },
       "sameAs": [
         "https://www.linkedin.com/in/irisyyang",
@@ -306,11 +306,11 @@
     <article class="card">
       <section class="identity">
         <div class="copy">
-          <p class="eyebrow" data-en="Biomedical evidence validation" data-zh="生醫證據驗證">Biomedical evidence validation</p>
+          <p class="eyebrow" data-en="AI Security, Evidence Validation &amp; Decision Optimization" data-zh="AI 安全、證據驗證與決策最佳化">AI Security, Evidence Validation &amp; Decision Optimization</p>
           <h1>Iris Yang</h1>
           <p class="title" data-en="Founder &amp; CEO, Traustia" data-zh="Traustia 創辦人暨執行長">Founder &amp; CEO, Traustia</p>
-          <p class="affiliation" data-en="<span>Doctor of Technology Candidate · Purdue University</span><span>Master of Liberal Arts in Data Science · Harvard University Extension School</span><span>Adjunct Professor · Cal State LA</span><span>Department of Information Systems &amp; Department of Mathematics</span>" data-zh="<span>普渡大學科技博士候選人</span><span>哈佛大學延伸學院 · 資料科學碩士</span><span>Cal State LA 兼任教授</span><span>資訊系統系與數學系</span>"><span>Doctor of Technology Candidate · Purdue University</span><span>Master of Liberal Arts in Data Science · Harvard University Extension School</span><span>Adjunct Professor · Cal State LA</span><span>Department of Information Systems &amp; Department of Mathematics</span></p>
-          <p class="promise" data-en="Independent review for biotech decisions — from study design and data integrity to biomarkers and models. <strong>Evidence you can defend.</strong>" data-zh="為生技決策提供獨立審查，涵蓋研究設計、資料完整性、生物標記與模型。<strong>讓證據經得起檢驗。</strong>">Independent review for biotech decisions — from study design and data integrity to biomarkers and models. <strong>Evidence you can defend.</strong></p>
+          <p class="affiliation" data-en="<span>Master of Liberal Arts in Data Science · Harvard University Extension School</span><span>Adjunct Professor · Cal State LA</span><span>Department of Information Systems &amp; Department of Mathematics</span>" data-zh="<span>哈佛大學延伸學院 · 資料科學碩士</span><span>Cal State LA 兼任教授</span><span>資訊系統系與數學系</span>"><span>Master of Liberal Arts in Data Science · Harvard University Extension School</span><span>Adjunct Professor · Cal State LA</span><span>Department of Information Systems &amp; Department of Mathematics</span></p>
+          <p class="promise" data-en="Traustia validates biomedical evidence, assesses enterprise AI agents, and researches decision optimization. <strong>Evidence you can defend.</strong>" data-zh="Traustia 提供生醫證據驗證與企業 AI 代理安全評估，並投入決策最佳化研究。<strong>經得起檢驗的證據。</strong>">Traustia validates biomedical evidence, assesses enterprise AI agents, and researches decision optimization. <strong>Evidence you can defend.</strong></p>
 
           <div class="actions" aria-label="Contact and profile links">
             <a class="action action-primary" href="iris-yang.vcf" download>
@@ -364,7 +364,8 @@
     const shareButton = document.getElementById("share");
     const toast = document.getElementById("toast");
     const localizable = document.querySelectorAll("[data-en][data-zh]");
-    let locale = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+    const preferred = new URLSearchParams(location.search).get("lang") || localStorage.getItem("traustia-locale") || navigator.language;
+    let locale = preferred.toLowerCase().startsWith("zh") ? "zh" : "en";
 
     function applyLocale() {
       document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
@@ -382,6 +383,7 @@
 
     languageButton.addEventListener("click", () => {
       locale = locale === "zh" ? "en" : "zh";
+      localStorage.setItem("traustia-locale", locale === "zh" ? "zh-TW" : "en");
       applyLocale();
     });
 
