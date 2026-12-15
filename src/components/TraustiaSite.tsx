@@ -628,10 +628,10 @@ export function TraustiaSite() {
       <ScrollBrandRail />
       <main id="main-content">
         <Hero copy={copy} />
+        <Purpose copy={copy} />
         <Services copy={copy} onSelect={setSelectedService} />
         <Assurance copy={copy} onSelect={setSelectedService} />
         <Optimization copy={copy} onSelect={setSelectedService} />
-        <Purpose copy={copy} />
         <EvidenceSignals copy={copy} />
         <EngagementModels copy={copy} />
         <Contact copy={copy} selectedService={selectedService} onServiceChange={setSelectedService} />

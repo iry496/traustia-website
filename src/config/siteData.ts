@@ -200,13 +200,13 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     ],
     headerCta: "Contact",
     metadata: {
-      title: "Traustia | AI Security, Evidence Validation & Decision Optimization",
-      description: "Traustia validates biomedical evidence, assesses enterprise AI agent security and authorization, and researches decision optimization under uncertainty.",
+      title: "Traustia | Enterprise AI Agent Security & Decision Optimization",
+      description: "Traustia helps enterprises use AI agents securely, reduce routine review, and make auditable decisions backed by evidence.",
     },
     hero: {
-      eyebrow: "AI Security, Evidence Validation & Decision Optimization",
+      eyebrow: "Enterprise AI Agent Security & Decision Optimization",
       headline: ["Evidence ", "you can defend."],
-      opening: "Traustia validates biomedical evidence and tests whether AI agents act within their authority. We also study how teams can focus limited review time on the decisions that matter most.",
+      opening: "We verify evidence and test what AI agents can safely do within your policies, so your team can focus on decisions that need human judgment.",
       primaryCta: "Discuss a project",
       secondaryCta: "Our mission",
       areasLabel: "Our areas of work",
@@ -214,9 +214,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     purpose: {
       missionLabel: "Our mission",
-      mission: "We help organizations make decisions they can defend by validating critical evidence, securing autonomous AI actions, and optimizing decisions under uncertainty.",
+      mission: "We help enterprises use AI agents to make better decisions, reduce routine review, and keep decisions accountable and auditable.",
       visionLabel: "Our vision",
-      vision: "We envision a future where every consequential AI decision rests on trustworthy evidence, appropriate authorization, and accountable human oversight.",
+      vision: "We envision a future where AI expands what people can do and gives them more time to think, create, discover, and live.",
     },
     servicesSection: {
       kicker: "01  /  Life sciences",
@@ -455,13 +455,13 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     ],
     headerCta: "聯絡我們",
     metadata: {
-      title: "Traustia｜AI 安全、證據驗證與決策最佳化",
-      description: "Traustia 提供生醫證據驗證與企業 AI 代理安全及授權評估，並研究如何在不確定的環境下，兼顧安全、成本與時效。",
+      title: "Traustia｜企業 AI 代理安全與決策最佳化",
+      description: "Traustia 協助企業安全運用 AI 代理、減少例行審查，並以可查證的證據支持經得起稽核的決策。",
     },
     hero: {
-      eyebrow: "AI 安全、證據驗證與決策最佳化",
+      eyebrow: "企業 AI 代理安全與決策最佳化",
       headline: ["經得起", "檢驗的證據。"],
-      opening: "Traustia 協助企業驗證生醫證據，檢驗 AI 代理是否在授權範圍內行動，並研究如何將有限的審查時間用在最關鍵的決策上。",
+      opening: "我們查證決策依據，並檢驗 AI 代理能在企業授權範圍內安全地執行哪些工作，讓團隊專注於需要人來判斷的決策。",
       primaryCta: "洽談合作",
       secondaryCta: "我們的使命",
       areasLabel: "三大業務方向",
@@ -469,9 +469,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     purpose: {
       missionLabel: "我們的使命",
-      mission: "我們驗證關鍵證據、保障 AI 自主行動的安全，並在不確定的環境下尋求最佳方案，協助組織做出經得起檢驗的決策。",
+      mission: "Traustia 協助企業運用 AI 代理做出更好的決策、減少例行審查，並讓每項決策的依據與責任都可追溯。",
       visionLabel: "我們的願景",
-      vision: "我們期望未來每一項影響重大的 AI 決策，都有可信的證據、適當的授權，以及權責明確的人工監督。",
+      vision: "我們期盼 AI 拓展人的能力，讓人們有更多時間思考、創造、探索與生活。",
     },
     servicesSection: {
       kicker: "01  /  生命科學",
