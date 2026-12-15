@@ -1,15 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  siteConfig,
-  siteCopy,
-  type Locale,
-  type InquiryId,
-  type SiteCopy,
-} from "../config/siteData";
-
-type ServiceSelection = InquiryId | "not-sure" | "";
+import { useEffect, useRef, useState } from "react";
+import { siteCopy, type Locale, type SiteCopy } from "../config/siteData";
 
 function BrandMark() {
   return (
@@ -100,7 +92,6 @@ function Header({ locale, copy, onLocaleChange }: { locale: Locale; copy: SiteCo
             {copy.navigation.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
             ))}
-            <a className="button button-small" href="#contact" onClick={() => setMenuOpen(false)}>{copy.headerCta}</a>
           </nav>
           <LanguageSwitch locale={locale} copy={copy} onChange={onLocaleChange} />
           <button
@@ -237,7 +228,7 @@ function Hero({ copy }: { copy: SiteCopy }) {
           <h1>{hero.headline[0]}<em>{hero.headline[1]}</em></h1>
           <p className="hero-opening">{hero.opening}</p>
           <div className="hero-actions">
-            <a className="button button-filled" href="#contact">{hero.primaryCta} <span aria-hidden="true">↗</span></a>
+            <a className="button button-filled" href="#who">{hero.primaryCta} <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="#why">{hero.secondaryCta} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -276,7 +267,7 @@ function Purpose({ copy }: { copy: SiteCopy }) {
   );
 }
 
-function Services({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
+function Services({ copy }: { copy: SiteCopy }) {
   return (
     <section className="section services-block" id="services" aria-labelledby="services-title">
       <div className="container">
@@ -284,13 +275,12 @@ function Services({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId
         <p className="sec-lead">{copy.servicesSection.lead}</p>
         <div className="services-grid">
           {copy.services.map((service) => (
-            <a className="service-panel" key={service.id} href="#contact" onClick={() => onSelect(service.id)}>
+            <article className="service-panel" key={service.id}>
               <p className="service-meta"><span>{service.number}</span>{service.timing}</p>
               <h3>{service.title}</h3>
               <p className="service-story">{service.story}</p>
               <p className="service-receive"><span>{copy.servicesSection.receive}</span>{service.deliverable}</p>
-              <p className="service-cta">{copy.servicesSection.request} <span aria-hidden="true">→</span></p>
-            </a>
+            </article>
           ))}
         </div>
         <p className="services-note">{copy.servicesSection.note}</p>
@@ -322,7 +312,7 @@ function AuthorizationExample({ assurance }: { assurance: SiteCopy["assurance"] 
   );
 }
 
-function Assurance({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
+function Assurance({ copy }: { copy: SiteCopy }) {
   const { assurance } = copy;
   return (
     <section className="section assurance" id="enterprise-ai" aria-labelledby="assurance-title">
@@ -342,19 +332,16 @@ function Assurance({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryI
         </div>
         <div className="pilot">
           <div>
-            <h3>{assurance.inquiry}</h3>
+            <h3>{assurance.pilotTitle}</h3>
             <p>{assurance.pilot} {assurance.deliverable}</p>
           </div>
-          <a className="button button-filled" href="#contact" onClick={() => onSelect("ai-assessment")}>
-            {assurance.cta} <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
     </section>
   );
 }
 
-function Optimization({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: InquiryId) => void }) {
+function Optimization({ copy }: { copy: SiteCopy }) {
   const { optimization } = copy;
   return (
     <section className="section optimization" id="optimization" aria-labelledby="optimization-title">
@@ -369,9 +356,6 @@ function Optimization({ copy, onSelect }: { copy: SiteCopy; onSelect: (id: Inqui
             </div>
           ))}
         </div>
-        <a className="text-link" href="#contact" onClick={() => onSelect("optimization")}>
-          {optimization.cta} <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </section>
   );
@@ -468,81 +452,6 @@ function EngagementModels({ copy }: { copy: SiteCopy }) {
   );
 }
 
-function Contact({ copy, selectedService, onServiceChange }: { copy: SiteCopy; selectedService: ServiceSelection; onServiceChange: (value: ServiceSelection) => void }) {
-  const [status, setStatus] = useState<"idle" | "ready">("idle");
-
-  const topics: { id: InquiryId; title: string }[] = [
-    ...copy.services,
-    { id: "ai-assessment", title: copy.assurance.inquiry },
-    { id: "optimization", title: copy.optimization.inquiry },
-  ];
-
-  const composeInquiry = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    if (String(form.get("website") ?? "").trim()) return;
-
-    const name = String(form.get("name") ?? "").trim();
-    const email = String(form.get("email") ?? "").trim();
-    const organization = String(form.get("organization") ?? "").trim();
-    const serviceId = String(form.get("service") ?? "").trim() as ServiceSelection;
-    const message = String(form.get("message") ?? "").trim();
-    if (!name || !email || !serviceId || !message) return;
-
-    const service = serviceId === "not-sure"
-      ? copy.contact.notSure
-      : topics.find((item) => item.id === serviceId)?.title ?? serviceId;
-    const subject = encodeURIComponent(`${copy.contact.subjectPrefix} — ${service}`);
-    const body = encodeURIComponent([
-      `${copy.contact.emailLabels.name}: ${name}`,
-      `${copy.contact.emailLabels.email}: ${email}`,
-      `${copy.contact.emailLabels.organization}: ${organization || copy.contact.emailLabels.notProvided}`,
-      `${copy.contact.emailLabels.service}: ${service}`,
-      "",
-      message,
-    ].join("\n"));
-    setStatus("ready");
-    window.location.href = `mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`;
-  };
-
-  return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <div className="container contact-grid">
-        <div className="contact-heading">
-          <SectionHead id="contact-title" kicker={copy.contact.kicker} title={copy.contact.title} />
-          <p>{copy.contact.body}</p>
-          <a className="text-link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
-        </div>
-        <form className="contact-form" onChange={() => setStatus("idle")} onSubmit={composeInquiry}>
-          <label>
-            <span>{copy.contact.service}</span>
-            <select name="service" required value={selectedService} onChange={(event) => onServiceChange(event.target.value as ServiceSelection)}>
-              <option value="" disabled>{copy.contact.selectReview}</option>
-              {topics.map((service) => <option key={service.id} value={service.id}>{service.title}</option>)}
-              <option value="not-sure">{copy.contact.notSure}</option>
-            </select>
-          </label>
-          <div className="field-pair">
-            <label><span>{copy.contact.name}</span><input name="name" autoComplete="name" required /></label>
-            <label><span>{copy.contact.workEmail}</span><input name="email" type="email" autoComplete="email" required /></label>
-          </div>
-          <label><span>{copy.contact.organization}</span><input name="organization" autoComplete="organization" /></label>
-          <label>
-            <span>{copy.contact.decisionQuestion}</span>
-            <textarea name="message" rows={5} maxLength={2000} required placeholder={copy.contact.placeholder} />
-          </label>
-          <label className="honeypot" aria-hidden="true">{copy.contact.honeypot}<input name="website" tabIndex={-1} autoComplete="off" /></label>
-          <div className="form-footer">
-            <small>{copy.contact.disclaimer}</small>
-            <button className="button button-filled" type="submit">{copy.contact.button} <span aria-hidden="true">↗</span></button>
-          </div>
-          {status === "ready" ? <p className="form-status" role="status">{copy.contact.status}</p> : null}
-        </form>
-      </div>
-    </section>
-  );
-}
-
 function Footer({ copy }: { copy: SiteCopy }) {
   return (
     <footer className="site-footer">
@@ -550,17 +459,11 @@ function Footer({ copy }: { copy: SiteCopy }) {
         <div>
           <a className="wordmark" href="#top" aria-label={copy.accessibility.home}><BrandMark /><span>TRAUSTIA</span></a>
           <p>{copy.footer.tagline}</p>
-          <a className="footer-profile" href={siteConfig.personalProfileUrl}>
-            <span className="footer-profile-name">Iris Yang <span aria-hidden="true">↗</span></span>
-            <span className="footer-profile-role">{copy.footer.founderRole}</span>
-            <span className="footer-profile-label">{copy.footer.personalProfileLabel}</span>
-          </a>
+          <p id="contact">{copy.footer.contactNotice}</p>
         </div>
         <nav aria-label={copy.accessibility.footerNavigation}>
           {copy.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           <a href="#why">{copy.purpose.missionLabel}</a>
-          <a href="#contact">{copy.headerCta}</a>
-          <a href="/iris/">{copy.footer.profileLabel}</a>
         </nav>
       </div>
       <div className="container footer-bottom">
@@ -574,7 +477,6 @@ function Footer({ copy }: { copy: SiteCopy }) {
 export function TraustiaSite() {
   const [locale, setLocale] = useState<Locale>("en");
   const [localeReady, setLocaleReady] = useState(false);
-  const [selectedService, setSelectedService] = useState<ServiceSelection>("");
   const copy = siteCopy[locale];
 
   useEffect(() => {
@@ -629,12 +531,11 @@ export function TraustiaSite() {
       <main id="main-content">
         <Hero copy={copy} />
         <Purpose copy={copy} />
-        <Services copy={copy} onSelect={setSelectedService} />
-        <Assurance copy={copy} onSelect={setSelectedService} />
-        <Optimization copy={copy} onSelect={setSelectedService} />
+        <Services copy={copy} />
+        <Assurance copy={copy} />
+        <Optimization copy={copy} />
         <EvidenceSignals copy={copy} />
         <EngagementModels copy={copy} />
-        <Contact copy={copy} selectedService={selectedService} onServiceChange={setSelectedService} />
       </main>
       <Footer copy={copy} />
     </>

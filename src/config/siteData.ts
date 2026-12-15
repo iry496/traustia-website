@@ -1,6 +1,5 @@
 export type Locale = "en" | "zh-TW";
 
-export type InquiryId = ServiceId | "ai-assessment" | "optimization";
 export type ServiceId = "readiness" | "integrity" | "validation" | "dossier";
 
 export type NavigationItem = {
@@ -37,11 +36,6 @@ type SectionIntro = {
   lead: string;
 };
 
-type Inquiry = {
-  inquiry: string;
-  cta: string;
-};
-
 export type EvidenceSource = {
   label: string;
   href: string;
@@ -74,7 +68,6 @@ export type SiteCopy = {
     skipToMain: string;
   };
   navigation: NavigationItem[];
-  headerCta: string;
   metadata: { title: string; description: string };
   hero: {
     eyebrow: string;
@@ -93,11 +86,11 @@ export type SiteCopy = {
   };
   servicesSection: SectionIntro & {
     receive: string;
-    request: string;
     note: string;
   };
   services: Service[];
-  assurance: SectionIntro & Inquiry & {
+  assurance: SectionIntro & {
+    pilotTitle: string;
     reviews: Topic[];
     pilot: string;
     deliverable: string;
@@ -106,7 +99,7 @@ export type SiteCopy = {
     scenarioPrompt: string;
     cases: { label: string; action: string; reason: string }[];
   };
-  optimization: SectionIntro & Inquiry & {
+  optimization: SectionIntro & {
     topics: Topic[];
   };
   signals: {
@@ -136,46 +129,13 @@ export type SiteCopy = {
     firewallNote: string;
   };
   engagementModels: EngagementModel[];
-  contact: {
-    kicker: string;
-    title: string;
-    body: string;
-    service: string;
-    selectReview: string;
-    notSure: string;
-    name: string;
-    workEmail: string;
-    organization: string;
-    decisionQuestion: string;
-    placeholder: string;
-    honeypot: string;
-    disclaimer: string;
-    button: string;
-    status: string;
-    subjectPrefix: string;
-    emailLabels: {
-      name: string;
-      email: string;
-      organization: string;
-      service: string;
-      notProvided: string;
-    };
-  };
   footer: {
     tagline: string;
-    profileLabel: string;
-    founderRole: string;
-    personalProfileLabel: string;
+    contactNotice: string;
     copyright: string;
     disclaimer: string;
   };
 };
-
-export const siteConfig = {
-  companyName: "Traustia",
-  contactEmail: "irisyang@traustia.com",
-  personalProfileUrl: "https://iry496.github.io/",
-} as const;
 
 export const siteCopy: Record<Locale, SiteCopy> = {
   en: {
@@ -198,7 +158,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       { label: "Insights", href: "#signals" },
       { label: "Independence", href: "#independence" },
     ],
-    headerCta: "Contact",
     metadata: {
       title: "Traustia | Enterprise AI Agent Security & Decision Optimization",
       description: "Traustia helps enterprises use AI agents securely, reduce routine review, and make auditable decisions backed by evidence.",
@@ -207,7 +166,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: "Enterprise AI Agent Security & Decision Optimization",
       headline: ["Evidence ", "you can defend."],
       opening: "We verify evidence and test what AI agents can safely do within your policies, so your team can focus on decisions that need human judgment.",
-      primaryCta: "Discuss a project",
+      primaryCta: "Explore our work",
       secondaryCta: "Our mission",
       areasLabel: "Our areas of work",
       areas: ["Review a study or model", "Test an AI agent’s permissions", "Explore research collaborations"],
@@ -223,7 +182,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       title: "Biomedical Evidence Validation",
       lead: "We help biotech sponsors, research teams, and investors judge what a study can support before they commission work, advance a program, or sign a deal.",
       receive: "You receive",
-      request: "Request this review",
       note: "Our work covers evidence and analysis. Clinical operations remain with the sponsor and its research partners.",
     },
     services: [
@@ -270,10 +228,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { title: "Independent validation", body: "Repeat critical tests after changes to models, tools, or policies. Check for both unauthorized actions and mistaken denials." },
         { title: "Governance and assurance report", body: "Document test results, unresolved risks, and release recommendations for business owners and auditors." },
       ],
-      inquiry: "AI Agent Security & Authorization Assessment",
+      pilotTitle: "AI Agent Security & Authorization Assessment",
       pilot: "A pilot can cover 30 authorization cases over 2–4 weeks using simulated data in a test environment you approve.",
       deliverable: "You receive a permissions map, test results, an estimate of review time and cost, and a recommendation on whether to launch.",
-      cta: "Discuss an AI pilot",
       example: "Illustrative case · Life sciences",
       question: "The report is accurate. Can the agent send it?",
       scenarioPrompt: "An agent is ready to email a research report to a partner. Choose a condition to see how the decision changes under this example policy.",
@@ -292,8 +249,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { title: "Regression testing", body: "After a policy change, identify the tests most likely to reveal new errors within a limited testing budget." },
         { title: "Manufacturing and supply chains", body: "Explore how teams can schedule inspections and allocate capacity when demand or supplier lead times change." },
       ],
-      inquiry: "Decision Optimization Research Collaboration",
-      cta: "Explore a research collaboration",
     },
     signals: {
       kicker: "Insights",
@@ -399,36 +354,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         ],
       },
     ],
-    contact: {
-      kicker: "Contact Traustia",
-      title: "What decision are you facing?",
-      body: "Tell us about your study, AI workflow, or research question and when you need to decide. Please leave out confidential data, patient information, and credentials.",
-      service: "Area of interest",
-      selectReview: "Select a topic",
-      notSure: "General inquiry",
-      name: "Name",
-      workEmail: "Work email",
-      organization: "Organization",
-      decisionQuestion: "Project or question",
-      placeholder: "What do you need to verify, and by when?",
-      honeypot: "Website",
-      disclaimer: "Review and send the draft in your email app. This site does not store your inquiry.",
-      button: "Prepare email",
-      status: "Send the draft in your email app. If it didn’t open, use our email address directly.",
-      subjectPrefix: "Traustia inquiry",
-      emailLabels: {
-        name: "Name",
-        email: "Email",
-        organization: "Organization",
-        service: "Area of interest",
-        notProvided: "Not provided",
-      },
-    },
     footer: {
       tagline: "Evidence you can defend.",
-      profileLabel: "Digital business card",
-      founderRole: "Founder & CEO",
-      personalProfileLabel: "Personal website · Research, teaching & mentorship",
+      contactNotice: "Online inquiries are temporarily unavailable.",
       copyright: "© 2026 Traustia. All rights reserved.",
       disclaimer: "Our assessments exclude clinical operations, regulatory certification, and legal advice.",
     },
@@ -453,7 +381,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       { label: "產業洞察", href: "#signals" },
       { label: "獨立性原則", href: "#independence" },
     ],
-    headerCta: "聯絡我們",
     metadata: {
       title: "Traustia｜企業 AI 代理安全與決策最佳化",
       description: "Traustia 協助企業安全運用 AI 代理、減少例行審查，並以可查證的證據支持經得起稽核的決策。",
@@ -462,7 +389,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: "企業 AI 代理安全與決策最佳化",
       headline: ["經得起", "檢驗的證據。"],
       opening: "我們查證決策依據，並檢驗 AI 代理能在企業授權範圍內安全地執行哪些工作，讓團隊專注於需要人來判斷的決策。",
-      primaryCta: "洽談合作",
+      primaryCta: "查看業務方向",
       secondaryCta: "我們的使命",
       areasLabel: "三大業務方向",
       areas: ["審查研究成果與模型", "檢驗 AI 代理的操作權限", "探索產學研究合作"],
@@ -478,7 +405,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       title: "生醫證據驗證",
       lead: "從委託研究、推進研發到募資與授權合作，我們協助生技公司、研究團隊與投資人判斷現有證據能支持哪些結論。",
       receive: "交付成果",
-      request: "洽詢這項審查",
       note: "我們負責證據與分析的審查。臨床試驗的執行由委託方及其研究夥伴負責。",
     },
     services: [
@@ -525,10 +451,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { title: "獨立驗證與回歸測試", body: "模型、工具或政策變動後，重測關鍵情境，找出未經授權的操作及遭誤拒的合法請求。" },
         { title: "治理與驗證報告", body: "彙整測試結果、未解風險與上線建議，供業務主管與稽核人員查閱。" },
       ],
-      inquiry: "AI 代理安全與授權評估",
+      pilotTitle: "AI 代理安全與授權評估",
       pilot: "試點可規劃為期 2 至 4 週，在您核准的測試環境中使用模擬資料，檢驗 30 個授權案例。",
       deliverable: "您將收到權限對照表、測試結果、人工審查工時與成本估算，以及是否適合上線的建議。",
-      cta: "洽談 AI 評估試點",
       example: "情境示例 · 生命科學",
       question: "報告內容正確，AI 代理就能寄出嗎？",
       scenarioPrompt: "AI 代理準備將研究報告寄給合作夥伴。選擇不同條件，看看在這套示範政策下，寄送決策會如何改變。",
@@ -547,8 +472,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { title: "回歸測試", body: "企業政策變動後，在有限的測試預算內，優先選出最可能揭露新問題的案例。" },
         { title: "製造與供應鏈", body: "探討需求或供應商交期變動時，如何調整檢驗排程與產能配置。" },
       ],
-      inquiry: "決策最佳化研究合作",
-      cta: "洽談研究合作",
     },
     signals: {
       kicker: "產業洞察",
@@ -654,36 +577,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         ],
       },
     ],
-    contact: {
-      kicker: "聯絡 Traustia",
-      title: "您正面臨什麼決策？",
-      body: "請簡述您的研究、AI 工作流程或合作構想，以及預計做出決定的時間。請勿提供機密資料、病患資訊或登入憑證。",
-      service: "洽詢項目",
-      selectReview: "選擇洽詢主題",
-      notSure: "一般洽詢",
-      name: "姓名",
-      workEmail: "工作電子郵件",
-      organization: "機構",
-      decisionQuestion: "專案或問題",
-      placeholder: "您希望在何時之前確認哪些事項？",
-      honeypot: "網站",
-      disclaimer: "請在您的電子郵件程式中確認並寄出草稿。本網站不會儲存洽詢內容。",
-      button: "建立郵件草稿",
-      status: "請在電子郵件程式中寄出草稿。若程式未開啟，請直接來信。",
-      subjectPrefix: "Traustia 合作洽詢",
-      emailLabels: {
-        name: "姓名",
-        email: "電子郵件",
-        organization: "機構",
-        service: "洽詢項目",
-        notProvided: "未提供",
-      },
-    },
     footer: {
       tagline: "經得起檢驗的證據。",
-      profileLabel: "創辦人名片",
-      founderRole: "創辦人暨執行長",
-      personalProfileLabel: "個人網站 · 研究、教學與科研指導",
+      contactNotice: "線上洽詢暫停受理。",
       copyright: "© 2026 Traustia。保留所有權利。",
       disclaimer: "我們的評估範圍不包括臨床試驗執行、法規認證與法律意見。",
     },
